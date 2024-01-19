@@ -1,0 +1,44 @@
+<%- include('header.ejs') %>
+<div class="container">
+    <h3>Create APIs for student module with validations with MongoDB</h3>
+    <ul>
+        <li>fields ( name, email, mobile, city, birthDate, profilePic)</li>
+        <li>API parameter must be passed to form data.</li>
+    </ul>
+    <h3>APIs</h3>
+    <ul>
+        <li>students list:</li>
+            <ul>
+                <li><strong>URL:</strong> http://localhost:3000/session7/list</li>
+                <li><strong>Request Type:</strong> GET</li>
+                <li><strong>Details:</strong> Get all student details</li>
+            </ul>
+        <li>add student</li>
+            <ul>
+                <li><strong>URL:</strong> http://localhost:3000/session7/add</li>
+                <li><strong>Request Type:</strong> POST</li>
+                <li><strong>Params:</strong> name, email, mobile, city(name), birthDate(YYYY/mm/dd), profilePic(file)</li>
+                <li><strong>Details:</strong> Add student details</li>
+            </ul>
+        <li>student detail</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session7/getSingleStudent/:id</li>
+            <li><strong>Request Type:</strong> GET</li>
+            <li><strong>Details:</strong> Get student details</li>
+        </ul>
+        <li>student update</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session7/update/:id</li>
+            <li><strong>Request Type:</strong> PUT</li>
+            <li><strong>Params:</strong> id, name, email, mobile, city(name), birthDate(YYYY/mm/dd), profilePic(file)</li>
+            <li><strong>Details:</strong> Update student details</li>
+        </ul>
+        <li>student delete</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session7/delete/:id</li>
+            <li><strong>Request Type:</strong> DELETE</li>
+            <li><strong>Details:</strong> Delete student details</li>
+        </ul>
+    </ul>
+</div>
+<%- include('footer.ejs') %>

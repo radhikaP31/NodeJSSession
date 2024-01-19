@@ -1,0 +1,23 @@
+<%- include('header.ejs') %>
+<div class="container">
+    <h1>Student Result</h1>
+    <table aria-hidden="true" style="width: 70%;border: 1px solid;">
+        <tr>
+            <th>Name</th>
+            <th>Total Marks</th>
+            <th>Percentage</th>
+            <th>Result</th>
+            <th>Grade</th>
+        </tr>
+        <% finalResult.forEach(student => { %>
+            <tr>
+                <td><%= student.name %></td>
+                <td><%= student.totalMarks %></td>
+                <td><%= student.percentage %></td>
+                <td><%= student.result %></td>
+                <td><%= student.grade %></td>
+            </tr>
+        <% }); %>
+    </table>
+</div>
+<%- include('footer.ejs') %>

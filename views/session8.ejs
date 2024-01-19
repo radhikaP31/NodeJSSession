@@ -1,0 +1,65 @@
+<%- include('header.ejs') %>
+<div class="container">
+    <h3>Create APIs for users module with MySQL database</h3>
+    <ul>
+        <li>fields (name, email, mobile, password, status)</li>
+        <li>APIs can be accessible through an authentication token.</li>
+        <li>API parameter must be passed to the body JSON.</li>
+    </ul>
+    <h3>APIs</h3>
+    <ul>
+        <li>Login User:</li>
+            <ul>
+                <li><strong>URL:</strong> http://localhost:3000/session8/auth</li>
+                <li><strong>Request Type:</strong> POST</li>
+                <li><strong>Params:</strong> username, password</li>
+                <li><strong>Details:</strong> Login user to system and give JWT token in response</li>
+            </ul>
+        <li>users list:</li>
+            <ul>
+                <li><strong>URL:</strong> http://localhost:3000/session8/list</li>
+                <li><strong>Request Type:</strong> GET</li>
+                <li><strong>Details:</strong> Get all user details</li>
+                <li><strong>Note:</strong> You need to pass authorization-token params in header. Which contain the value in format of "Bearer YOUR_LOGIN_TOKEN"</li>
+            </ul>
+        <li>add user</li>
+            <ul>
+                <li><strong>URL:</strong> http://localhost:3000/session8/add</li>
+                <li><strong>Request Type:</strong> POST</li>
+                <li><strong>Params:</strong> name, email, mobile, password, status</li>
+                <li><strong>Details:</strong> Add user details</li>
+                <li><strong>Note:</strong> You need to pass authorization-token params in header. Which contain the value in format of "Bearer YOUR_LOGIN_TOKEN"</li>
+            </ul>
+        <li>user detail</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session8/getSingleuser/:id</li>
+            <li><strong>Request Type:</strong> GET</li>
+            <li><strong>Details:</strong> Get user details</li>
+            <li><strong>Note:</strong> You need to pass authorization-token params in header. Which contain the value in format of "Bearer YOUR_LOGIN_TOKEN"</li>
+        </ul>
+        <li>user update</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session8/update/:id</li>
+            <li><strong>Request Type:</strong> PUT</li>
+            <li><strong>Params:</strong> id, name, email, mobile, password, status</li>
+            <li><strong>Details:</strong> Update user details</li>
+            <li><strong>Note:</strong> You need to pass authorization-token params in header. Which contain the value in format of "Bearer YOUR_LOGIN_TOKEN"</li>
+        </ul>
+        <li>user delete</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session8/delete/:id</li>
+            <li><strong>Request Type:</strong> DELETE</li>
+            <li><strong>Details:</strong> Delete user details</li>
+            <li><strong>Note:</strong> You need to pass authorization-token params in header. Which contain the value in format of "Bearer YOUR_LOGIN_TOKEN"</li>
+        </ul>
+        <li>update user status</li>
+        <ul>
+            <li><strong>URL:</strong> http://localhost:3000/session8/change-status/:id</li>
+            <li><strong>Request Type:</strong> PUT</li>
+            <li><strong>Params:</strong> id, status</li>
+            <li><strong>Details:</strong> Change user status</li>
+            <li><strong>Note:</strong> You need to pass authorization-token params in header. Which contain the value in format of "Bearer YOUR_LOGIN_TOKEN"</li>
+        </ul>
+    </ul>
+</div>
+<%- include('footer.ejs') %>

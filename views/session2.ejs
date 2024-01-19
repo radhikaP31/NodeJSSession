@@ -1,0 +1,46 @@
+<%- include('header.ejs') %>
+<div class="container">
+    <h1>User Details</h1>
+    <table aria-hidden="true" style="width: 90%;border: 1px solid;">
+        <tr>
+            <th>Name</th>
+            <th>User Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+        <% users.forEach(user => { %>
+            <tr>
+                <td><%= user.name %></td>
+                <td><%= user.username %></td>
+                <td><%= user.email %></td>
+                <td><%= user.phone %></td>
+                <td><button id="view_user" data-id="<%= user.id %>">View</button></td>
+            </tr>
+        <% }); %>
+        </table>
+    <div id="viewUserDetails">
+    </div>
+</div>
+<%- include('footer.ejs') %>
+
+<script>
+    document.querySelectorAll('#view_user').forEach(button => {
+        button.addEventListener('click', async function() {
+            const userId = this.getAttribute('data-id');
+            const firstUser = await fetch('https://jsonplaceholder.typicode.com/users/'+userId);
+            const firstUserData = await firstUser.json();
+            const viewUserDetails = document.getElementById('viewUserDetails');
+            viewUserDetails.innerHTML = `
+                <h2>User details: </h2>
+                <p><b>Name:</b> ${firstUserData.name}</p>
+                <p><b>User Name:</b> ${firstUserData.username}</p>
+                <p><b>Email:</b> ${firstUserData.email}</p>
+                <p><b>Phone:</b> ${firstUserData.phone}</p>
+                <p><b>Address:</b> ${firstUserData.address.suite + ', ' + firstUserData.address.street + ', ' + firstUserData.address.city+ ', ' + firstUserData.address.zipcode}</p>
+                <p><b>Company Name:</b> ${firstUserData.company.name}</p>
+                <p><b>Website:</b> ${firstUserData.website}</p>
+            `;
+        });
+    });
+</script>

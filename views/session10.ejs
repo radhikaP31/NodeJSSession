@@ -1,0 +1,108 @@
+<%- include('header.ejs') %>
+<div class="container">
+    <h3>MongoDB Aggregate Function</h3>
+    <ul>
+        <li>MongoDB $match</li>
+        <ul>
+            <% matchData.forEach(university => { %>
+                <li><%= university.name %>, <%= university.city %> ,<%= university.country %> || Student Count: <%= university.students.length %> </li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $project = For select only required fields (name, city, country)</li>
+        <ul>
+            <% projectData.forEach(university => { %>
+                <li><%= university.name %>, <%= university.city %>, <%= university.country %></li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $group = For group the data</li>
+        <ul>
+            <% groupData.forEach(university => { %>
+                <li><%= university._id %>, Total: <%= university.totaldocs %> </li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $group with count = For group count of the data</li>
+        <ul>
+            <li>Total Group records: <%= groupCountData[0].documentCount %></li>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $unwind = Iterate data for each student</li>
+        <ul>
+            <% unwindData.forEach(university => { %>
+                <li><%= university.name %>, <%= university.city %>, <%= university.country %> || Student data: <%= university.students.year %>, <%= university.students.number %> </li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $sort = sort the documents</li>
+        <ul>
+            <li>Student Sorted data</li>
+            <% sortData.forEach(university => { %>
+                <li><%= university.students.year %>, <%= university.students.number %> </li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $limit = Limit the total result data (Only two data display)</li>
+        <ul>
+            <% limitData.forEach(university => { %>
+                <li><%= university.students.year %>, <%= university.students.number %> </li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>$addFields = Add extra "foundation_year" field to output</li>
+        <ul>
+            <% addFieldData.forEach(university => { %>
+                <li><%= university.students.year %>, <%= university.students.number %>, Foundation Year: <%= university.foundation_year %> </li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $lookup = For join two tables (universities, courses)</li>
+        <ul>
+            <% lookupData.forEach(university => { %>
+                <li>University Name: <%= university.name %></li>
+                <% university.courses.forEach(course => { %>
+                    <li><%= course.name %>, <%= course.level%></li>
+                <% }); %>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $sortByCount = Sort data and count occurrences</li>
+        <ul>
+            <% sortByCountData.forEach(course => { %>
+                <li><%= course._id %>, Count: <%= course.count %></li>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>MongoDB $facet = Run more than one pipeline in same query</li>
+        <ul>
+            <% facetData.forEach(university => { %>
+                <% university.countingLevels.forEach(levels => { %>
+                    <li><%= levels._id %>, Count: <%= levels.count %></li>
+                <% }); %>
+                <% university.yearWithLessStudent.forEach(item => { %>
+                    <li><%= item.students.year %>, Count: <%= item.students.number %></li>
+                <% }); %>
+            <% }); %>
+        </ul>
+    </ul>
+    <ul>
+        <li>Get the total number of students that have ever belonged to each one of the universities</li>
+        <ul>
+            <% totalStudentData.forEach(student => { %>
+                <li>University: <%= student._id %>, TotalStudent: <%= student.totalStudent %></li>
+            <% }); %>
+        </ul>
+    </ul>
+</div>
+<%- include('footer.ejs') %>
